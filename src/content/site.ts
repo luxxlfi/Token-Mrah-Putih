@@ -71,26 +71,18 @@ export const principles = [
   },
 ];
 
-export type Allocation = {
-  name: string;
-  amount: number; // miliar TMP
-  color: string;
-  note: string;
-};
 
-export const allocations: Allocation[] = [
-  { name: "Emisi atensi", amount: 125, color: "#B91C1C", note: "RewardPool, dibagikan 10 tahun" },
-  { name: "Pengembang", amount: 60, color: "#7F1D1D", note: "Vesting mulai bulan 12, linear 48 bulan" },
-  { name: "Treasury", amount: 35, color: "#DC2626", note: "Hanya keluar lewat timelock untuk 3 tujuan" },
-  { name: "Investor (3 ronde)", amount: 30, color: "#EF4444", note: "20 / 6 / 4 M, vesting per ronde" },
-  { name: "Penjualan publik", amount: 15, color: "#F87171", note: "Linear 12 bulan sejak TGE" },
-  { name: "Airdrop", amount: 12, color: "#FCA5A5", note: "3 musim, 4 lapis kunci" },
-  { name: "Likuiditas peluncuran", amount: 10, color: "#9F1239", note: "Kolam DEX saat TGE, LP dikunci" },
-  { name: "Likuiditas bursa", amount: 10, color: "#BE123C", note: "5 M bulan 3 + 5 M bulan 12" },
-  { name: "Hibah", amount: 3, color: "#FDA4AF", note: "Mulai bulan 6, linear 24 bulan" },
-];
 
 export const totalSupply = 300;
+export const distributionNotes = [
+  "Seluruh 300 M diterima TMPGenesis saat token dibuat, lalu dibagikan sesuai Tabel 10 dalam satu transaksi.",
+  "Setelah distribusi, deployer tidak punya kuasa apa pun. Token belum beredar karena semua alokasi masih terkunci di kontrak.",
+];
+export const vestingNotes = [
+  "Tanggal TGE diusulkan Safe lewat timelock dan terkunci selamanya setelah 72 jam. Semua jadwal dihitung dari tanggal itu (1 bulan = 365/12 hari).",
+  "Siapa pun boleh memanggil release() pada vesting, dan token selalu mengalir ke penerimanya.",
+  "Investor yang menandatangani perjanjian setelah tanggal mulai rondenya tetap mendapat vesting penuh sejak tanda tangan, tidak dipendekkan.",
+];
 
 export const vesting = [
   { bucket: "Pengembang 60 M", start: "bulan 12", pattern: "linear 48 bulan (1,25 M/bulan)", end: "bulan 60" },
@@ -200,49 +192,61 @@ export const documents = [
 ];
 
 /** Pengelompokan Tabel 10 (140 / 100 / 60) untuk kartu "Alokasi Token". */
+export type AllocationPart = {
+  name: string;
+  amount: number; // miliar TMP
+  storage: string; // kontrak/tempat penyimpanan (Rangkuman, Tabel 10 kolom "Disimpan di")
+  color: string;
+};
 export type AllocationGroup = {
   key: "reward" | "tradable" | "dev";
+  label: string; // huruf blok di Tabel 10 whitepaper
   name: string;
   amount: number; // miliar TMP
   color: string;
   text: string;
-  parts: { name: string; amount: number; color: string }[];
+  parts: AllocationPart[];
 };
 
 export const allocationGroups: AllocationGroup[] = [
   {
     key: "reward",
-    name: "Pool Reward",
+    label: "A",
+    name: "Pool reward",
     amount: 140,
     color: "#c62828",
-    text: "Reward atensi, airdrop, dan hibah untuk komunitas serta kreator.",
+    text: "Membayar atensi dan loyalitas penonton, kreator, dan mitra selama sepuluh tahun. Emisi hanya bisa turun.",
     parts: [
-      { name: "Emisi atensi", amount: 125, color: "#c62828" },
-      { name: "Airdrop", amount: 12, color: "#e05252" },
-      { name: "Hibah", amount: 3, color: "#f08a8a" },
+      { name: "Emisi atensi", amount: 125, storage: "RewardPool", color: "#c62828" },
+      { name: "Airdrop", amount: 12, storage: "Airdrop", color: "#e05252" },
+      { name: "Hibah", amount: 3, storage: "TMPVesting (hibah)", color: "#f08a8a" },
     ],
   },
   {
     key: "tradable",
-    name: "Alokasi Tradable",
+    label: "B",
+    name: "Diperdagangkan",
     amount: 100,
     color: "#7c8da1",
-    text: "Peredaran publik: investor, penjualan publik, likuiditas, dan treasury.",
+    text: "Likuiditas, ronde investor, penjualan publik lewat pedagang berizin, dan cadangan treasury.",
     parts: [
-      { name: "Treasury", amount: 35, color: "#475569" },
-      { name: "Investor (3 ronde)", amount: 30, color: "#64748b" },
-      { name: "Penjualan publik", amount: 15, color: "#7c8da1" },
-      { name: "Likuiditas peluncuran", amount: 10, color: "#94a3b8" },
-      { name: "Likuiditas bursa", amount: 10, color: "#aab6c6" },
+      { name: "Kolam likuiditas peluncuran", amount: 10, storage: "Safe likuiditas", color: "#94a3b8" },
+      { name: "Investor ronde 1", amount: 20, storage: "InvestorRoundVault", color: "#64748b" },
+      { name: "Investor ronde 2", amount: 6, storage: "InvestorRoundVault", color: "#64748b" },
+      { name: "Investor ronde 3", amount: 4, storage: "InvestorRoundVault", color: "#64748b" },
+      { name: "Penjualan publik", amount: 15, storage: "TMPVesting", color: "#7c8da1" },
+      { name: "Likuiditas bursa", amount: 10, storage: "TMPVesting", color: "#aab6c6" },
+      { name: "Treasury", amount: 35, storage: "TreasuryVault", color: "#475569" },
     ],
   },
   {
     key: "dev",
-    name: "Alokasi Pengembang",
+    label: "C",
+    name: "Pengembang",
     amount: 60,
     color: "#5e0b0b",
-    text: "Vesting 48 bulan mulai bulan ke-12 untuk pengembangan jangka panjang.",
-    parts: [{ name: "Pengembang", amount: 60, color: "#5e0b0b" }],
+    text: "Tim dan cadangan perusahaan. Cliff 12 bulan, lalu linear 48 bulan, tidak dapat dipercepat oleh siapa pun.",
+    parts: [{ name: "Pengembang", amount: 60, storage: "TMPVesting per developer", color: "#5e0b0b" }],
   },
 ];
 
