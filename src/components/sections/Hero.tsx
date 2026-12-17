@@ -3,14 +3,31 @@ import { site, heroStats } from "@/content/site";
 import { WordReveal } from "@/components/ui";
 import Icon from "@/components/Icon";
 
+function Coin({ name, className }: { name: "coin-a" | "coin-b"; className: string }) {
+  return (
+    <div className={`coin ${className}`}>
+      <img
+        src={`/${name}.webp`}
+        srcSet={`/${name}-480.webp 480w, /${name}.webp 800w`}
+        sizes="(min-width: 1024px) 460px, 52vw"
+        width={800}
+        height={800}
+        alt="Koin Token Merah Putih"
+        decoding="async"
+        fetchPriority="high"
+      />
+    </div>
+  );
+}
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const coin = useRef<HTMLDivElement>(null);
+  const coins = useRef<HTMLDivElement>(null);
 
-  // Parallax kursor sangat halus (maks ±8px): hanya dua CSS variable, dibatasi 1x per frame, hanya untuk mouse.
+  // Parallax kursor seperti versi awal: dua CSS variable, dibatasi 1x per frame, hanya untuk mouse.
   useEffect(() => {
     const el = ref.current;
-    const c = coin.current;
+    const c = coins.current;
     if (!el || !c) return;
     if (!window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
@@ -22,8 +39,8 @@ export default function Hero() {
       ny = (e.clientY - r.top) / r.height - 0.5;
       if (!raf) {
         raf = requestAnimationFrame(() => {
-          c.style.setProperty("--px", `${(nx * -8).toFixed(1)}px`);
-          c.style.setProperty("--py", `${(ny * -6).toFixed(1)}px`);
+          c.style.setProperty("--px", `${(nx * -26).toFixed(1)}px`);
+          c.style.setProperty("--py", `${(ny * -18).toFixed(1)}px`);
           raf = 0;
         });
       }
@@ -40,24 +57,15 @@ export default function Hero() {
       <div className="hero-glow absolute inset-0" aria-hidden />
       <div className="hero-stars absolute inset-0" aria-hidden />
 
-      <div className="container-x relative flex flex-1 flex-col pt-24 pb-10 sm:pb-14 lg:flex-row lg:items-center lg:pt-28">
-        {/* Koin: di ponsel ikut alur (di atas teks), di desktop di kolom kanan */}
-        <div ref={coin} className="coin-wrap mx-auto w-[min(60vw,32svh)] shrink-0 lg:order-2 lg:ml-auto lg:w-[min(36vw,60svh,560px)]">
-          <img
-            src="/coin.webp"
-            srcSet="/coin-560.webp 560w, /coin.webp 960w"
-            sizes="(min-width: 1024px) 560px, 60vw"
-            width={960}
-            height={960}
-            alt="Koin Token Merah Putih"
-            decoding="async"
-            fetchPriority="high"
-            className="coin-img h-auto w-full object-contain"
-          />
+      <div className="container-x relative flex flex-1 flex-col pt-24 pb-10 sm:pb-14 lg:justify-center lg:pt-28">
+        {/* Panggung koin: di ponsel blok di atas teks, di desktop memenuhi hero (absolute) */}
+        <div ref={coins} className="coins relative h-[min(44svh,380px)] w-full lg:absolute lg:inset-0 lg:h-auto">
+          <Coin name="coin-a" className="coin-a" />
+          <Coin name="coin-b" className="coin-b" />
         </div>
 
-        {/* Teks */}
-        <div className="mt-8 lg:order-1 lg:mt-0 lg:max-w-[52%] lg:pr-10">
+        {/* Teks di kiri */}
+        <div className="relative z-10 mt-6 lg:mt-0 lg:max-w-[45%]">
           <div className="hero-in mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs text-white/70" style={{ "--d": "500ms" } as React.CSSProperties}>
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-merah-500 shadow-[0_0_0_4px_rgba(239,68,68,0.2)]" />
             <span className="truncate">
@@ -71,7 +79,7 @@ export default function Hero() {
             step={55}
             delay={350}
             immediate
-            className="text-[2.5rem] font-medium leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[4rem] xl:text-[4.75rem]"
+            className="text-[2.5rem] font-medium leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[3.75rem] xl:text-[4.5rem]"
           />
 
           <div className="hero-in mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8 lg:flex-col lg:items-start lg:gap-6" style={{ "--d": "950ms" } as React.CSSProperties}>
