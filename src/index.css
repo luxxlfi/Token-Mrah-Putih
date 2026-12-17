@@ -20,6 +20,7 @@
   --color-ink-soft: #3f2a2a;
   --color-cream: #fbf7f4;
   --color-line: #efdede;
+  --color-charcoal: #1a1516;
 
   --shadow-soft: 0 8px 24px -16px rgb(127 29 29 / 0.3);
   --shadow-card: 0 1px 2px rgb(15 10 10 / 0.04), 0 6px 18px -12px rgb(127 29 29 / 0.18);
@@ -291,6 +292,67 @@
 }
 .is-visible .rm-line { transform: none; }
 
+/* Keamanan: panel gelap full-bleed, diagonal tipis di desktop */
+.sec-dark {
+  position: absolute;
+  inset: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--color-charcoal);
+}
+@media (min-width: 1024px) {
+  .sec-dark {
+    left: -72px;
+    right: -50vw;
+    width: auto;
+    transform: none;
+    clip-path: polygon(72px 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Keamanan: timeline prosedur upgrade (vertikal di ponsel, horizontal di desktop) */
+.tl-line {
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--color-merah-700);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s ease-out 0.2s;
+}
+.is-visible .tl-line { transform: none; }
+@media (min-width: 1024px) {
+  .tl-line {
+    left: 14px;
+    right: calc((100% - 80px) / 6 - 14px);
+    top: 13px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+.tl-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--color-merah-700);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px #fff;
+}
+
 /* Akordeon FAQ tanpa JS pengukur tinggi */
 .acc {
   display: grid;
@@ -301,7 +363,7 @@
 .acc > div { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-stagger > *, .word-reveal .wr-inner, .bar, .rm-line, .seg, .coins {
+  .reveal, .reveal-stagger > *, .word-reveal .wr-inner, .bar, .rm-line, .tl-line, .seg, .coins {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;

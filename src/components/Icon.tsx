@@ -1,4 +1,5 @@
-type Name = "spark" | "flame" | "layers" | "ticket" | "handshake" | "id" | "shield" | "lock" | "clock" | "check" | "arrow" | "menu" | "x" | "doc" | "cube" | "chain" | "badge" | "coins" | "star";
+type Name = "spark" | "flame" | "layers" | "ticket" | "handshake" | "id" | "shield" | "lock" | "clock" | "check" | "arrow" | "menu" | "x" | "doc" | "cube" | "chain" | "badge" | "coins" | "star"
+  | "trend";
 
 const paths: Record<Name, string> = {
   spark: "M12 2l1.8 5.6L19.5 9l-5.7 1.5L12 16l-1.8-5.5L4.5 9l5.7-1.4L12 2zM5 16l.9 2.6L8.5 19.5l-2.6.8L5 23l-.9-2.7-2.6-.8 2.6-.9L5 16z",
@@ -19,6 +20,7 @@ const paths: Record<Name, string> = {
   chain: "M12 3l3.2 3.2L12 9.4 8.8 6.2 12 3zm-6 6l2.2 2.2L6 13.4 3.8 11.2 6 9zm12 0l2.2 2.2L18 13.4l-2.2-2.2L18 9zm-6 2.4l1.6 1.6-1.6 1.6-1.6-1.6 1.6-1.6zm0 3.2l3.2 3.2L12 21l-3.2-3.2 3.2-3.2z",
   badge: "M12 2.5l2.3 1.7 2.8-.3 1 2.7 2.4 1.5-.6 2.8 1.3 2.5-2 2-.3 2.9-2.8.6-1.7 2.3L12 20l-2.4 1.2-1.7-2.3-2.8-.6-.3-2.9-2-2 1.3-2.5-.6-2.8 2.4-1.5 1-2.7 2.8.3L12 2.5zm-3 9.5l2 2 4-4",
   coins: "M12 4c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zm-8 3v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  trend: "M3 7l6 6 4-4 8 8m0-5v5h-5",
   star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z",
 };
 

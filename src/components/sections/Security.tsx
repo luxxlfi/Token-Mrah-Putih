@@ -1,6 +1,6 @@
-import { securityPoints, testing } from "@/content/site";
-import { Reveal, CountUp } from "@/components/ui";
-import Icon from "@/components/Icon";
+import { securityPoints, testing, upgradeSteps } from "@/content/site";
+import { Reveal, CountUp, WordReveal } from "@/components/ui";
+import Icon, { type IconName } from "@/components/Icon";
 
 const parseStat = (v: string) => {
   const clean = v.replace(/\./g, "");
@@ -9,52 +9,67 @@ const parseStat = (v: string) => {
 
 export default function Security() {
   return (
-    <section id="keamanan" className="relative overflow-hidden bg-merah-950 py-24 text-white sm:py-32">
-      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(40% 40% at 95% 0%, rgb(185 28 28 / 0.18), transparent 70%)" }} />
-
-      <div className="container-x relative">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <Reveal as="span" className="eyebrow !text-merah-300 before:!bg-merah-300">Keamanan & tata kelola</Reveal>
-            <Reveal as="h2" delay={100} className="h2 mt-4">Tidak ada satu kunci pun yang bisa menggerakkan dana sendirian.</Reveal>
-            <Reveal as="p" delay={200} className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">
+    <section id="keamanan" className="relative overflow-hidden bg-cream">
+      <div className="container-x">
+        <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* Kiri: pengantar + statistik (krem) */}
+          <div className="py-20 sm:py-24 lg:py-28 lg:pr-12">
+            <span className="block h-1 w-14 rounded-full bg-merah-700" aria-hidden />
+            <Reveal as="span" className="eyebrow mt-6">Keamanan & tata kelola</Reveal>
+            <WordReveal as="h2" text="Tidak ada satu kunci pun yang bisa menggerakkan dana sendirian." step={50} className="h2 mt-4" />
+            <span className="mt-6 block h-1 w-20 rounded-full bg-merah-700" aria-hidden />
+            <Reveal as="p" delay={200} className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
               Safe 4-dari-7 mengusulkan, timelock 72 jam mengeksekusi, guardian hanya bisa menekan saklar mati. Deployer kehilangan semua kuasa setelah genesis.
             </Reveal>
 
-            <Reveal as="dl" stagger className="mt-10 grid grid-cols-2 gap-6">
+            <Reveal as="dl" stagger className="mt-10 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4">
               {testing.map((t) => {
                 const n = parseStat(t.value);
                 return (
-                  <div key={t.label} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                    <dt className="font-mono text-3xl font-bold tracking-tight">{n !== null ? <CountUp to={n} /> : t.value}</dt>
-                    <dd className="mt-1 text-xs leading-snug text-white/60">{t.label}</dd>
+                  <div key={t.label} className="card flex items-center gap-3 p-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-merah-50 text-merah-700 ring-1 ring-inset ring-merah-100">
+                      <Icon name={t.icon as IconName} className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0 border-l border-line pl-3">
+                      <dt className="whitespace-nowrap font-mono text-2xl font-bold leading-none tracking-tight lg:text-xl xl:text-2xl">{n !== null ? <CountUp to={n} /> : t.value}</dt>
+                      <dd className="mt-1.5 text-[11px] leading-snug text-ink-soft sm:text-xs">{t.label}</dd>
+                    </div>
                   </div>
                 );
               })}
             </Reveal>
-            <p className="mt-4 text-xs text-white/50">Angka dari pengujian internal. Review internal bukan pengganti audit eksternal, yang wajib sebelum mainnet.</p>
+            <p className="mt-4 max-w-xl text-xs leading-relaxed text-ink-soft/80">Angka dari pengujian internal. Review internal bukan pengganti audit eksternal, yang wajib sebelum mainnet.</p>
           </div>
 
-          <Reveal stagger className="grid gap-3 sm:grid-cols-2">
-            {securityPoints.map((s) => (
-              <div key={s.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-merah-400/40 hover:bg-white/[0.07]">
-                <div className="grid h-9 w-9 place-items-center rounded-lg bg-merah-700/40 text-merah-200">
-                  <Icon name="shield" className="h-4.5 w-4.5" />
+          {/* Kanan: enam kartu keamanan (charcoal) */}
+          <div className="relative flex flex-col justify-center py-16 text-white sm:py-20 lg:py-28 lg:pl-16">
+            <div className="sec-dark" aria-hidden />
+            <Reveal stagger className="relative grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {securityPoints.map((s) => (
+                <div key={s.title} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-5 transition-colors hover:border-merah-500/50 hover:bg-white/[0.08]">
+                  <span className="text-merah-500">
+                    <Icon name={s.icon as IconName} className="h-8 w-8" />
+                  </span>
+                  <h3 className="mt-5 text-[15px] font-bold leading-snug">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{s.text}</p>
                 </div>
-                <h3 className="mt-4 text-sm font-bold leading-snug">{s.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-white/60">{s.text}</p>
-              </div>
-            ))}
-          </Reveal>
+              ))}
+            </Reveal>
+          </div>
         </div>
 
-        <Reveal className="mt-16 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
-          <h3 className="text-lg font-bold">Prosedur upgrade modul</h3>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {["Tulis V2 dengan moduleId sama", "Audit, hash laporan wajib", "Safe usulkan registerModule", "Publik melihat 72 jam", "V2 aktif, modul lain ikut", "V1 pensiun, notifikasi ≥ 30 hari"].map((s, i) => (
-              <li key={s}>
-                <span className="font-mono text-xs text-merah-300">0{i + 1}</span>
-                <p className="mt-1 text-sm leading-snug text-white/80">{s}</p>
+        {/* Bawah: prosedur upgrade modul */}
+        <Reveal className="card my-16 flex flex-col gap-7 p-6 sm:p-8 lg:my-20 lg:flex-row lg:items-start lg:gap-12">
+          <h3 className="text-lg font-bold tracking-tight lg:w-52 lg:shrink-0 lg:pt-0.5">Prosedur upgrade modul</h3>
+          <ol className="relative grid flex-1 gap-6 lg:grid-cols-6 lg:gap-4">
+            <span className="tl-line" aria-hidden />
+            {upgradeSteps.map((s, i) => (
+              <li key={s} className="relative min-h-7 pl-10 lg:pl-0 lg:pt-10">
+                <span className="tl-dot" aria-hidden>{i + 1}</span>
+                <p className="text-sm leading-snug text-ink">
+                  <span className="sr-only">Langkah {i + 1}: </span>
+                  {s}
+                </p>
               </li>
             ))}
           </ol>

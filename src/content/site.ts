@@ -131,19 +131,27 @@ export const utilities = [
 ];
 
 export const securityPoints = [
-  { title: "Tanpa mint, owner, pause, blacklist, fee, proxy", text: "Token intinya adalah ERC-20 murni dengan burn dan permit. Pasokan 300 miliar tidak akan pernah bertambah." },
-  { title: "Deployer tidak memegang peran apa pun", text: "Setelah distribusi genesis selesai, kunci deployer tidak punya kuasa. Ini diverifikasi otomatis pasca-deploy." },
-  { title: "Setiap perubahan terlihat 72 jam sebelumnya", text: "Pendaftaran modul, parameter, dan alokasi treasury harus lewat Safe lalu timelock. Siapa pun bisa memantau antrean." },
-  { title: "Guardian hanya bisa menekan saklar mati", text: "Saat darurat satu modul bisa dijeda seketika, tetapi dana pengguna yang sudah jatuh tempo tetap bisa ditarik." },
-  { title: "Kunci backend dibatasi plafon dan kuota", text: "Publisher, quote signer, dan attester tidak bisa membagikan lebih dari anggaran epoch atau kuota bulanan, dan bisa diganti kapan saja." },
-  { title: "Emisi hanya bisa turun", text: "Jadwal 25 → 4 miliar per tahun dikunci di kontrak. Governance boleh menurunkan satu tingkat, kenaikan tidak mungkin." },
+  { icon: "lock", title: "Tanpa mint, owner, pause, blacklist, fee, proxy", text: "Token intinya adalah ERC-20 murni dengan burn dan permit. Pasokan 300 miliar tidak akan pernah bertambah." },
+  { icon: "id", title: "Deployer tidak memegang peran apa pun", text: "Setelah distribusi genesis selesai, kunci deployer tidak punya kuasa. Ini diverifikasi otomatis pasca-deploy." },
+  { icon: "clock", title: "Setiap perubahan terlihat 72 jam sebelumnya", text: "Pendaftaran modul, parameter, dan alokasi treasury harus lewat Safe lalu timelock. Siapa pun bisa memantau antrean." },
+  { icon: "shield", title: "Guardian hanya bisa menekan saklar mati", text: "Saat darurat satu modul bisa dijeda seketika, tetapi dana pengguna yang sudah jatuh tempo tetap bisa ditarik." },
+  { icon: "layers", title: "Kunci backend dibatasi plafon dan kuota", text: "Publisher, quote signer, dan attester tidak bisa membagikan lebih dari anggaran epoch atau kuota bulanan, dan bisa diganti kapan saja." },
+  { icon: "trend", title: "Emisi hanya bisa turun", text: "Jadwal 25 → 4 miliar per tahun dikunci di kontrak. Governance boleh menurunkan satu tingkat, kenaikan tidak mungkin." },
 ];
 
 export const testing = [
-  { value: "1.652", label: "tes otomatis lulus, 0 gagal" },
-  { value: "46", label: "suite: unit, serangan, fuzz, invariant, integrasi" },
-  { value: "103 / 0", label: "pemeriksaan pasca-deploy pada gladi testnet" },
-  { value: "26", label: "transaksi untuk memasang seluruh sistem" },
+  { icon: "check", value: "1.652", label: "tes otomatis lulus, 0 gagal" },
+  { icon: "layers", value: "46", label: "suite: unit, serangan, fuzz, invariant, integrasi" },
+  { icon: "doc", value: "103 / 0", label: "pemeriksaan pasca-deploy pada gladi testnet" },
+  { icon: "chain", value: "26", label: "transaksi untuk memasang seluruh sistem" },
+];
+export const upgradeSteps = [
+  "Tulis V2 dengan moduleId sama",
+  "Audit, hash laporan wajib",
+  "Safe usulkan registerModule",
+  "Publik melihat 72 jam",
+  "V2 aktif, modul lain ikut",
+  "V1 pensiun, notifikasi ≥ 30 hari",
 ];
 
 export type RoadmapStatus = "selesai" | "berjalan" | "rencana";
