@@ -292,65 +292,37 @@
 }
 .is-visible .rm-line { transform: none; }
 
-/* Keamanan: panel gelap full-bleed, diagonal tipis di desktop */
-.sec-dark {
+/* Keamanan: panel gelap (full-bleed di ponsel, bertakik kiri + meluas ke kanan di desktop) */
+.sec-panel::before {
+  content: "";
   position: absolute;
   inset: 0;
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: var(--color-charcoal);
+  background: #121418;
 }
 @media (min-width: 1024px) {
-  .sec-dark {
-    left: -72px;
+  .sec-panel::before {
+    left: 0;
     right: -50vw;
     width: auto;
     transform: none;
-    clip-path: polygon(72px 0, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 56%);
   }
 }
 
-/* Keamanan: timeline prosedur upgrade (vertikal di ponsel, horizontal di desktop) */
-.tl-line {
-  position: absolute;
-  left: 13px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: var(--color-merah-700);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 1.4s ease-out 0.2s;
-}
-.is-visible .tl-line { transform: none; }
+/* Keamanan: stepper prosedur upgrade, garis penghubung hanya di desktop */
 @media (min-width: 1024px) {
-  .tl-line {
-    left: 14px;
-    right: calc((100% - 80px) / 6 - 14px);
-    top: 13px;
-    bottom: auto;
-    width: auto;
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 24px;
+    right: -12px;
     height: 2px;
-    transform: scaleX(0);
-    transform-origin: left;
+    background: var(--color-merah-700);
   }
-}
-.tl-dot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  background: var(--color-merah-700);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 0 0 4px #fff;
 }
 
 /* Akordeon FAQ tanpa JS pengukur tinggi */
@@ -363,7 +335,7 @@
 .acc > div { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-stagger > *, .word-reveal .wr-inner, .bar, .rm-line, .tl-line, .seg, .coins {
+  .reveal, .reveal-stagger > *, .word-reveal .wr-inner, .bar, .rm-line, .seg, .coins {
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
