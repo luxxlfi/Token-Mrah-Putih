@@ -47,9 +47,9 @@ export default function HowItWorks() {
             <div className="flex h-56 items-end gap-2 sm:gap-3">
               {emissionSchedule.map((v, i) => (
                 <div key={i} className="group flex h-full flex-1 flex-col items-center justify-end gap-2">
-                  <span className="font-mono text-[11px] text-ink-soft opacity-0 transition group-hover:opacity-100">{v} M</span>
+                  <span className="font-mono text-[11px] whitespace-nowrap text-ink-soft">{v}</span>
                   <div
-                    className="bar w-full rounded-t-md bg-gradient-to-t from-merah-800 to-merah-500 group-hover:from-merah-900 group-hover:to-merah-600"
+                    className="bar w-full rounded-t-md bg-merah-700"
                     style={{ height: `${(v / max) * 100}%`, "--d": `${i * 60}ms` } as CSSProperties}
                   />
                   <span className="font-mono text-[11px] text-ink-soft">T{i + 1}</span>

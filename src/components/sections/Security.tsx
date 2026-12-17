@@ -10,7 +10,7 @@ const parseStat = (v: string) => {
 export default function Security() {
   return (
     <section id="keamanan" className="relative overflow-hidden bg-merah-950 py-24 text-white sm:py-32">
-      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(40% 40% at 95% 0%, rgb(185 28 28 / 0.35), transparent 70%), radial-gradient(35% 35% at 0% 100%, rgb(239 68 68 / 0.18), transparent 70%)" }} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(40% 40% at 95% 0%, rgb(185 28 28 / 0.18), transparent 70%)" }} />
 
       <div className="container-x relative">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">

@@ -34,18 +34,18 @@ export default function BurnDay() {
   return (
     <section className="py-10">
       <div className="container-x">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-merah-700 via-merah-800 to-merah-950 p-8 text-white shadow-soft sm:p-12">
-          <Icon name="flame" className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 text-white/5" />
+        <Reveal className="card relative overflow-hidden p-8 sm:p-12">
+          <Icon name="flame" className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 text-merah-700/5" />
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <span className="eyebrow !text-merah-200 before:!bg-merah-200">Hari Bakar</span>
+              <span className="eyebrow">Hari Bakar</span>
               <h2 className="h2 mt-4">17 Agustus, setiap tahun, dibakar di depan publik.</h2>
-              <p className="mt-4 text-base leading-relaxed text-white/75">
+              <p className="mt-4 text-base leading-relaxed text-ink-soft">
                 Lantai 25% buyback, 10% laba bersih, dan token investor yang tidak terjual dikumpulkan di BurnVault. Pada 17 Agustus WIB siapa pun boleh memicu pembakarannya.
               </p>
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Menuju 17 Agustus {left.year}</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-soft">Menuju 17 Agustus {left.year}</div>
               <div className="mt-3 grid grid-cols-4 gap-2">
                 {[
                   ["Hari", left.d],
@@ -53,9 +53,9 @@ export default function BurnDay() {
                   ["Menit", left.m],
                   ["Detik", left.s],
                 ].map(([l, v]) => (
-                  <div key={l as string} className="rounded-2xl bg-white/10 p-3 text-center backdrop-blur">
+                  <div key={l as string} className="rounded-2xl bg-merah-700 p-3 text-center text-white">
                     <div className="font-mono text-3xl font-bold tabular-nums sm:text-4xl">{pad(v as number)}</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-white/60">{l}</div>
+                    <div className="mt-1 text-[10px] uppercase tracking-widest text-white/70">{l}</div>
                   </div>
                 ))}
               </div>
